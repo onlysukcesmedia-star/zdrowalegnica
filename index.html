@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruslana Piorek - NewBody Premium</title>
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    fbq('init', '1466906205179582'); 
+    fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1466906205179582&ev=PageView&noscript=1"/>
+    </noscript>
+    <!-- End Meta Pixel Code -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold: #C29B40;
+            --gold-dark: #A67C2E;
+            --gold-light: #F1E5AC;
+            --dark: #121212;
+            --gray-bg: #F9F9F7;
+            --text-main: #2C2C2C;
+            --gold-grad: linear-gradient(135deg, #C29B40 0%, #E5C781 100%);
+            --shadow-soft: 0 10px 30px rgba(0,0,0,0.04);
+            --shadow-form: 0 20px 50px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfdfb;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* BANER PROMOCYJNY */
+        .promo-banner {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .promo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .promo-text {
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+        }
+
+        .promo-timer {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            background: rgba(255,255,255,0.1);
+            padding: 2px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* TŁO */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 10% 10%, rgba(194, 155, 64, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 90%, rgba(194, 155, 64, 0.03) 0%, transparent 40%);
+        }
+
+        /* PRZYCISK CTA */
+        .cta-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--gold-grad);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 14px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 10px 25px rgba(194, 155, 64, 0.3);
+            margin: 20px 0;
+            transition: transform 0.2s ease;
+        }
+
+        .cta-button:active { transform: scale(0.98); }
+
+        /* HERO */
+        .hero {
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        .avatar-ring {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 1px solid rgba(194, 155, 64, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .online-status {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            background: #10b981;
+            border: 4px solid white;
+            border-radius: 50%;
+        }
+
+        .expert-name {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .specialization-text {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .main-headline {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--dark);
+            margin-bottom: 30px;
+        }
+
+        .main-headline span { color: var(--gold); }
+
+        /* SOCIAL PROOF */
+        .social-proof { text-align: center; margin-bottom: 20px; }
+        .avatar-stack { display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
+        .mini-avatar { width: 44px; height: 44px; border-radius: 50%; border: 3px solid white; margin-left: -12px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .mini-avatar:first-child { margin-left: 0; }
+        .social-proof-text { font-size: 0.9rem; font-weight: 600; color: #444; }
+        .social-proof-text span { color: var(--gold); font-weight: 800; }
+
+        /* RESULTS CAROUSEL */
+        .results-section { padding: 10px 0 10px; text-align: center; }
+        .results-track {
+            display: flex; gap: 18px; overflow-x: auto; padding: 10px 0 20px;
+            scrollbar-width: none; margin: 0 -24px; padding-left: 24px; padding-right: 24px;
+        }
+        .results-track::-webkit-scrollbar { display: none; }
+        .result-card {
+            min-width: 310px; border-radius: 24px; overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1); background: white;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .result-image { width: 100%; height: auto; display: block; }
+        .result-overlay { padding: 18px 20px; text-align: left; }
+        .result-name { font-family: 'Sora', sans-serif; font-weight: 700; color: var(--gold); }
+        .result-desc { font-size: 0.85rem; color: var(--dark); }
+
+        /* AUTO-SCROLLING REVIEWS */
+        .reviews-section { 
+            padding: 30px 0; 
+            overflow: hidden; 
+            position: relative;
+            margin: 0 -24px;
+        }
+        
+        .reviews-scroll-container {
+            display: flex;
+            gap: 15px;
+            width: max-content;
+            animation: scroll-right 40s linear infinite;
+            padding: 10px 24px;
+        }
+
+        @keyframes scroll-right {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .review-card { 
+            background: white; 
+            border-radius: 20px; 
+            padding: 20px; 
+            width: 280px;
+            box-shadow: var(--shadow-soft); 
+            border: 1px solid rgba(0,0,0,0.03); 
+            flex-shrink: 0;
+        }
+        
+        .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .review-stars { color: #FFB800; display: flex; gap: 2px; }
+        .review-name { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+        .review-text { font-size: 0.8rem; color: #555; font-style: italic; line-height: 1.5; }
+
+        /* TECHNOLOGY SECTION */
+        .tech-section { background: white; border-radius: 40px; padding: 40px 24px; margin: 40px 0; box-shadow: var(--shadow-soft); text-align: left; }
+        .tech-badge { font-family: 'Sora'; font-size: 0.65rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+        .tech-title { font-family: 'Sora'; font-size: 1.6rem; font-weight: 800; color: var(--dark); margin-bottom: 15px; line-height: 1.2; }
+        .tech-desc { font-size: 0.9rem; color: #666; margin-bottom: 30px; }
+        .tech-list { list-style: none; }
+        .tech-item { margin-bottom: 25px; padding-left: 20px; position: relative; }
+        .tech-item::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+        .tech-item h4 { font-family: 'Sora'; font-size: 0.95rem; font-weight: 700; color: var(--dark); margin-bottom: 5px; }
+        .tech-item p { font-size: 0.85rem; color: #777; line-height: 1.5; }
+
+        /* PROMISE SECTION */
+        .promise-card { background: var(--dark); border-radius: 40px; padding: 40px 30px; color: white; margin: 40px 0; }
+        .promise-title { font-family: 'Sora', sans-serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 30px; color: white; }
+        .promise-item { display: flex; align-items: center; gap: 20px; margin-bottom: 25px; }
+        .promise-icon-box { width: 45px; height: 45px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(194, 155, 64, 0.3); display: flex; align-items: center; justify-content: center; color: var(--gold); }
+        .promise-text { font-family: 'Sora', sans-serif; font-size: 1.2rem; font-weight: 700; }
+
+        /* FORMULARZ */
+        .form-section { padding: 40px 0 40px; text-align: center; }
+        .form-card { background: white; border-radius: 40px; padding: 40px 28px; box-shadow: var(--shadow-form); text-align: left; }
+        .form-row { display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 20px; }
+        @media (min-width: 400px) { .form-row { grid-template-columns: 1fr 1fr; } }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-label { font-size: 0.65rem; text-transform: uppercase; font-weight: 800; color: #BBB; margin-bottom: 8px; display: block; letter-spacing: 1px; }
+        .input-with-icon { position: relative; }
+        .input-with-icon i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #D1D1D1; width: 18px; }
+        .custom-input { width: 100%; padding: 16px 16px 16px 48px; border-radius: 12px; border: 1px solid #F2F2F2; background: #FFF; font-size: 0.95rem; outline: none; transition: border 0.3s; font-family: inherit; }
+        .custom-input:focus { border-color: var(--gold); }
+
+        .checkbox-section-label { font-size: 0.7rem; font-weight: 800; color: #999; text-transform: uppercase; margin: 25px 0 15px; display: block; }
+        .goals-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 25px; }
+        @media (min-width: 400px) { .goals-grid { grid-template-columns: 1fr 1fr; } }
+        
+        .goal-option { display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid #F2F2F2; border-radius: 12px; cursor: pointer; background: white; }
+        .goal-option input { accent-color: var(--gold); }
+        .goal-option span { font-size: 0.85rem; font-weight: 500; color: #444; }
+
+        .submit-btn { width: 100%; background: var(--gold-grad); color: white; padding: 20px; border-radius: 14px; border: none; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1rem; text-transform: uppercase; cursor: pointer; box-shadow: 0 10px 25px rgba(194, 155, 64, 0.4); margin-top: 20px; }
+
+        /* ABOUT ME SECTION - NA SAMYM DOLE */
+        .about-me { background: #fff; border-radius: 40px; padding: 40px 24px; margin: 40px 0 20px; text-align: center; box-shadow: var(--shadow-soft); border: 1px solid #f2f2f2; }
+        .about-img-box { margin-bottom: 24px; display: inline-block; position: relative; }
+        .about-img { width: 220px; height: 280px; object-fit: cover; border-radius: 30px; border: 4px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .about-badge { position: absolute; bottom: -10px; right: -10px; background: var(--gold); color: white; font-family: 'Sora'; font-weight: 800; font-size: 0.7rem; padding: 10px 15px; border-radius: 100px; text-transform: uppercase; letter-spacing: 1px; }
+        .about-title { font-family: 'Sora'; font-size: 1.6rem; font-weight: 800; margin-bottom: 15px; color: var(--dark); }
+        .about-text { font-size: 0.95rem; color: #555; margin-bottom: 20px; text-align: left; }
+        .about-signature { font-family: 'Sora'; font-weight: 700; color: var(--gold); font-size: 1.1rem; }
+
+        footer { padding: 20px 0 40px; text-align: center; color: #999; font-size: 0.8rem; }
+
+        .reveal { transition: all 0.8s ease-out; opacity: 0; transform: translateY(20px); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+    </style>
+</head>
+<body>
+
+    <!-- BANER PROMOCYJNY -->
+    <div class="promo-banner">
+        <div class="promo-container">
+            <span class="promo-text">LIMITOWANA PROMOCJA DLA 10 KOBIET</span>
+            <div class="promo-timer" id="top-countdown">15:00</div>
+        </div>
+    </div>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        
+        <!-- HERO -->
+        <header class="hero reveal">
+            <div class="avatar-container">
+                <div class="avatar-ring">
+                    <img src="https://i.imgur.com/kqpkfXl.jpeg" alt="Ruslana Piorek" class="avatar-img">
+                </div>
+                <div class="online-status"></div>
+            </div>
+            <div class="expert-name">Ruslana Piorek</div>
+            <div class="specialization-text">20 lat doświadczenia w modelowaniu sylwetki</div>
+            <h1 class="main-headline">Mniejszy obwód ciała o <span>5-10 cm</span> już po pierwszej wizycie</h1>
+            <a href="#booking" class="cta-button">Odbierz promocję</a>
+        </header>
+
+        <!-- SOCIAL PROOF -->
+        <section class="social-proof reveal">
+            <div class="avatar-stack">
+                <img src="https://imgur.com/uBRSLAq.png" class="mini-avatar">
+                <img src="https://imgur.com/GY4mNue.png" class="mini-avatar">
+                <img src="https://imgur.com/IeESIln.png" class="mini-avatar">
+                <img src="https://imgur.com/IeFhkTZ.png" class="mini-avatar">
+                <img src="https://imgur.com/16UxcaU.png" class="mini-avatar">
+            </div>
+            <p class="social-proof-text">Pomogłam już ponad <span>356 Kobietom</span> z Legnicy odmienić sylwetkę 👇</p>
+        </section>
+
+        <!-- RESULTS (KARUZELA ZDJĘĆ) -->
+        <section class="results-section reveal">
+            <div class="results-track">
+                <div class="result-card">
+                    <img src="https://i.imgur.com/BkYuf61.jpeg" class="result-image">
+                    <div class="result-overlay"><p class="result-name">Katarzyna, 42 lata</p><p class="result-desc">Redukcja obwodów w talii</p></div>
+                </div>
+                <div class="result-card">
+                    <img src="https://imgur.com/GvNHzqV.jpeg" class="result-image">
+                    <div class="result-overlay"><p class="result-name">Monika, 34 lata</p><p class="result-desc">Wymodelowanie dolnej partii brzucha</p></div>
+                </div>
+                <div class="result-card">
+                    <img src="https://imgur.com/E0awiOx.jpeg" class="result-image">
+                    <div class="result-overlay"><p class="result-name">Karolina, 29 lat</p><p class="result-desc">Redukcja tkanki tłuszczowej i ujędrnienie</p></div>
+                </div>
+                <div class="result-card">
+                    <img src="https://imgur.com/0xkqYC6.jpeg" class="result-image">
+                    <div class="result-overlay"><p class="result-name">Ewa, 45 lat</p><p class="result-desc">Intensywne wygładzenie struktury skóry</p></div>
+                </div>
+                <div class="result-card">
+                    <img src="https://imgur.com/vXHXmWl.jpeg" class="result-image">
+                    <div class="result-overlay"><p class="result-name">Patrycja, 31 lat</p><p class="result-desc">Usunięcie zastojów wodnych i obrzęków</p></div>
+                </div>
+                <div class="result-card">
+                    <img src="https://imgur.com/KE6MhOE.jpeg" class="result-image">
+                    <div class="result-overlay"><p class="result-name">Sylwia, 37 lat</p><p class="result-desc">Wysmuklenie talii po serii zabiegów</p></div>
+                </div>
+                <div class="result-card">
+                    <img src="https://imgur.com/jXCmGex.jpeg" class="result-image">
+                    <div class="result-overlay"><p class="result-name">Beata, 41 lat</p><p class="result-desc">Likwidacja opornej tkanki tłuszczowej</p></div>
+                </div>
+                <div class="result-card">
+                    <img src="https://imgur.com/7w3pj6r.jpeg" class="result-image">
+                    <div class="result-overlay"><p class="result-name">Dominika, 28 lat</p><p class="result-desc">Efekt "płaskiego brzucha" bez ćwiczeń</p></div>
+                </div>
+                <div class="result-card">
+                    <img src="https://i.imgur.com/nsMFDZy.jpeg" class="result-image">
+                    <div class="result-overlay"><p class="result-name">Jolanta, 51 lat</p><p class="result-desc">Modelowanie sylwetki</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUTO-SCROLLING REVIEWS -->
+        <section class="reviews-section reveal">
+            <div class="reviews-scroll-container">
+                <div class="review-card">
+                    <div class="review-header"><span class="review-name">Anna M.</span><div class="review-stars">★★★★★</div></div>
+                    <p class="review-text">"Początkowo byłam sceptyczna, ale po pierwszym zabiegu spodnie stały się luźniejsze. Ruslana to profesjonalistka!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header"><span class="review-name">Małgorzata K.</span><div class="review-stars">★★★★★</div></div>
+                    <p class="review-text">"Cellulit praktycznie zniknął, a skóra jest niesamowicie napięta. Polecam każdemu, kto chce szybkiej zmiany!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header"><span class="review-name">Patrycja W.</span><div class="review-stars">★★★★★</div></div>
+                    <p class="review-text">"Najlepsza decyzja dla mojego ciała. Atmosfera jest cudowna, a centymetry lecą w dół same, bez wysiłku."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header"><span class="review-name">Ewelina S.</span><div class="review-stars">★★★★★</div></div>
+                    <p class="review-text">"Po ciąży nic nie pomagało tak bardzo jak NewBody. Brzuch wygląda o niebo lepiej już po 3 wizytach."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header"><span class="review-name">Marta B.</span><div class="review-stars">★★★★★</div></div>
+                    <p class="review-text">"Skóra jest gładka jak nigdy wcześniej. Ruslana ma złote ręce i ogromną wiedzę. Czuję się lżej!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header"><span class="review-name">Agnieszka G.</span><div class="review-stars">★★★★★</div></div>
+                    <p class="review-text">"Zabiegi są relaksujące, a efekty widać gołym okiem. Moja talia wróciła na swoje miejsce!"</p>
+                </div>
+                <!-- Klon dla zapętlenia -->
+                <div class="review-card">
+                    <div class="review-header"><span class="review-name">Anna M.</span><div class="review-stars">★★★★★</div></div>
+                    <p class="review-text">"Początkowo byłam sceptyczna, ale po pierwszym zabiegu spodnie stały się luźniejsze. Ruslana to profesjonalistka!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header"><span class="review-name">Małgorzata K.</span><div class="review-stars">★★★★★</div></div>
+                    <p class="review-text">"Cellulit praktycznie zniknął, a skóra jest niesamowicie napięta. Polecam każdemu, kto chce szybkiej zmiany!"</p>
+                </div>
+            </div>
+            <div style="padding: 0 24px;"><a href="#booking" class="cta-button">Odbierz promocję</a></div>
+        </section>
+
+        <!-- TECHNOLOGY -->
+        <section class="tech-section reveal">
+            <span class="tech-badge">Technologia Metamorfozy</span>
+            <h2 class="tech-title">NewBody ® – Profesjonalny System Modelowania Ciała</h2>
+            <div class="tech-list">
+                <div class="tech-item">
+                    <h4>Izraelskie Formuły Premium</h4>
+                    <p>Składniki aktywne importowane z Izraela o intensywnym działaniu lipolitycznym.</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Bandażowanie Kompresyjne</h4>
+                    <p>Wspomaga detoksykację i eliminację zastojów limfatycznych.</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Masaż Manualny</h4>
+                    <p>Autorska technika rozbijająca złogi tłuszczowe i ujędrniająca skórę.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROMISE -->
+        <section class="promise-card reveal">
+            <h2 class="promise-title">Moja obietnica:</h2>
+            <div class="promise-item">
+                <div class="promise-icon-box"><i data-lucide="shield-check"></i></div>
+                <p class="promise-text">Bez siłowni</p>
+            </div>
+            <div class="promise-item">
+                <div class="promise-icon-box"><i data-lucide="zap"></i></div>
+                <p class="promise-text">Bez głodówek</p>
+            </div>
+            <div class="promise-item">
+                <div class="promise-icon-box"><i data-lucide="sparkles"></i></div>
+                <p class="promise-text">Bez wysiłku</p>
+            </div>
+        </section>
+
+        <!-- FORMULARZ -->
+        <section class="form-section" id="booking">
+            <div class="form-card reveal">
+                <h3 style="font-family: 'Sora'; margin-bottom: 20px; font-weight: 800; color: var(--dark);">Zarezerwuj konsultację</h3>
+                <form id="lead-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label class="input-label">Twoje imię</label>
+                            <div class="input-with-icon"><i data-lucide="user"></i><input type="text" id="full-name" class="custom-input" placeholder="Imię..." required></div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Numer telefonu</label>
+                            <div class="input-with-icon"><i data-lucide="phone"></i><input type="tel" id="phone-number" class="custom-input" placeholder="Twój numer..." required></div>
+                        </div>
+                    </div>
+
+                    <span class="checkbox-section-label">Twój cel (wybierz efekty)</span>
+                    <div class="goals-grid">
+                        <label class="goal-option"><input type="checkbox" name="goal" value="Redukcja wagi"><span>Redukcja wagi</span></label>
+                        <label class="goal-option"><input type="checkbox" name="goal" value="Ujędrnienie"><span>Ujędrnienie</span></label>
+                        <label class="goal-option"><input type="checkbox" name="goal" value="Mniej cellulitu" checked><span>Mniej cellulitu</span></label>
+                        <label class="goal-option"><input type="checkbox" name="goal" value="Detoks"><span>Detoks</span></label>
+                    </div>
+
+                    <span class="checkbox-section-label">Kiedy mogę do Ciebie zadzwonić?</span>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label class="input-label">Data</label>
+                            <div class="input-with-icon"><i data-lucide="calendar"></i><input type="date" id="contact-date" class="custom-input" required></div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Godzina</label>
+                            <div class="input-with-icon"><i data-lucide="clock"></i><input type="time" id="contact-time" class="custom-input" required></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">ZAPISZ MNIE NA LISTĘ</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ABOUT ME (NA SAMYM KOŃCU) -->
+        <section class="about-me reveal">
+            <div class="about-img-box">
+                <img src="https://i.imgur.com/kqpkfXl.jpeg" alt="Ruslana Piorek" class="about-img">
+                <div class="about-badge">Twój ekspert</div>
+            </div>
+            <h2 class="about-title">Cześć, tu Ruslana!</h2>
+            <p class="about-text">
+                Od ponad 20 lat pomagam kobietom odzyskiwać pewność siebie poprzez profesjonalne modelowanie sylwetki. Moja pasja to łączenie nowoczesnych technologii z autorskimi technikami masażu, które przynoszą widoczne efekty już po pierwszej wizycie.
+            </p>
+            <p class="about-text">
+                W <strong>NewBody Premium</strong> nie oferuję tylko zabiegów – oferuję kompleksowe wsparcie w Twojej drodze do lepszego samopoczucia i wymarzonego wyglądu, bez morderczych treningów i restrykcyjnych diet.
+            </p>
+            <p class="about-signature">Do zobaczenia w gabinecie!</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Ruslana Piorek - NewBody Premium</p>
+        </footer>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Data minimalna dla kalendarza
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('contact-date').setAttribute('min', today);
+
+        // Timer 15 minut
+        let time = 15 * 60;
+        const display = document.getElementById('top-countdown');
+        setInterval(() => {
+            let m = Math.floor(time / 60);
+            let s = time % 60;
+            display.textContent = `${m}:${s < 10 ? '0'+s : s}`;
+            if(time > 0) time--;
+        }, 1000);
+
+        // Animacje ujawniania sekcji
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Obsługa formularza (Webhook + Pixel)
+        document.getElementById('lead-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const webhookUrl = 'https://connect.pabbly.com/workflow/sendwebhookdata/IjU3NjcwNTZmMDYzNzA0M2M1MjZiNTUzMzUxMzci_pc';
+            
+            const goals = Array.from(document.querySelectorAll('input[name="goal"]:checked')).map(cb => cb.value).join(', ');
+            const payload = {
+                imie: document.getElementById('full-name').value,
+                telefon: document.getElementById('phone-number').value,
+                cele: goals,
+                termin_kontaktu: `${document.getElementById('contact-date').value} ${document.getElementById('contact-time').value}`
+            };
+
+            btn.textContent = 'WYSYŁANIE...';
+            btn.disabled = true;
+
+            try {
+                if(typeof fbq !== 'undefined') {
+                    fbq('track', 'Lead', { content_name: 'Zapis na Metamorfozę' });
+                }
+
+                await fetch(webhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify(payload)
+                });
+
+                btn.textContent = 'DZIĘKUJEMY! ZADZWONIĘ.';
+                btn.style.background = '#10b981';
+                this.reset();
+            } catch (error) {
+                btn.textContent = 'BŁĄD - SPRÓBUJ PONOWNIE';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
